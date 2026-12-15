@@ -1,0 +1,4 @@
+.levelupdiag/
+__pycache__/
+*.pyc
+levelupdiag.config.local.json

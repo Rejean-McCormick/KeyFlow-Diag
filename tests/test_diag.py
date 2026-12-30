@@ -24,3 +24,20 @@ class DiagnosticsTests(unittest.TestCase):
             self.assertFalse(cfg['execution']['allow_target_mutation'])
             self.assertFalse(cfg['execution']['allow_network'])
             self.assertEqual(cfg['execution']['restore_generated_tracked_files'],[])
+
+    def test_keyflow_default_target_matches_interface_and_readme(self):
+        import ast
+        import json
+        config=json.loads((ROOT/'levelupdiag.config.json').read_text(encoding='utf-8'))
+        expected='C:/mycode/KeyFlow/KeyFlow'
+        self.assertEqual(config['target_repo_root'],expected)
+        tree=ast.parse((ROOT/'KEYFLOW_DIAG.pyw').read_text(encoding='utf-8'))
+        assignments=[n for n in tree.body if isinstance(n,ast.Assign)
+                     and any(isinstance(t,ast.Name) and t.id=='target' for t in n.targets)]
+        self.assertEqual(len(assignments),1)
+        values=[kw.value for kw in assignments[0].value.keywords if kw.arg=='value']
+        self.assertEqual(len(values),1)
+        self.assertEqual(ast.literal_eval(values[0]),expected)
+        readme=(ROOT/'README.md').read_text(encoding='utf-8')
+        self.assertIn(expected.replace('/',chr(92)),readme)
+        self.assertNotIn('KeyFlow(formulaires)',readme)

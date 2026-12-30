@@ -1,6 +1,6 @@
 {
   "schema": "levelupdiag.config.v2",
-  "target_repo_root": "C:/mycode/UCKK/KeyFlow(formulaires)",
+  "target_repo_root": "C:/mycode/KeyFlow/KeyFlow",
   "control_dir": ".levelupdiag",
   "execution": {
     "max_parallel": 4,

@@ -6,14 +6,14 @@ rester séparé du dépôt KeyFlow. Les rapports sont conservés dans
 `.levelupdiag/runs/` de cette application.
 
 Windows : double-cliquer `RUN_KEYFLOW_DIAG.bat` (Python 3.10+ avec Tkinter).
-Le chemin par défaut est celui du snapshot : `C:\mycode\UCKK\KeyFlow(formulaires)`.
+Le chemin par défaut pointe vers le checkout KeyFlow : `C:\mycode\KeyFlow\KeyFlow`.
 Choisir un autre dossier si nécessaire. Node.js 20+ est requis pour le profil
 standard, sans npm install.
 
 CLI :
 ```powershell
-python levelupdiag.py --target "C:\mycode\UCKK\KeyFlow(formulaires)" run baseline
-python levelupdiag.py --target "C:\mycode\UCKK\KeyFlow(formulaires)" run standard
+python levelupdiag.py --target "C:\mycode\KeyFlow\KeyFlow" run baseline
+python levelupdiag.py --target "C:\mycode\KeyFlow\KeyFlow" run standard
 ```
 
 - baseline : intégrité, contexte, inventaire, hygiène, outillage, heuristiques
